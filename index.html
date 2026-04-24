@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深空導航系統：期中技術整合報告</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <filter id="planet-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="grad-specular" cx="30%" cy="30%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.4)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient>
+        
+        <radialGradient id="grad-Feb23"><stop offset="0%" stop-color="#ddd"/><stop offset="100%" stop-color="#333"/></radialGradient>
+        <radialGradient id="grad-Mar02"><stop offset="0%" stop-color="#fff2cc"/><stop offset="100%" stop-color="#bf9000"/></radialGradient>
+        <radialGradient id="grad-Mar09"><stop offset="0%" stop-color="#fff"/><stop offset="60%" stop-color="#3c78d8"/><stop offset="100%" stop-color="#00f"/></radialGradient>
+        <radialGradient id="grad-Mar16"><stop offset="0%" stop-color="#f4cccc"/><stop offset="100%" stop-color="#990000"/></radialGradient>
+        <radialGradient id="grad-Mar23"><stop offset="0%" stop-color="#b69b4c"/><stop offset="100%" stop-color="#444"/></radialGradient>
+        <radialGradient id="grad-Mar30"><stop offset="0%" stop-color="#fce5cd"/><stop offset="100%" stop-color="#c2b280"/></radialGradient>
+        <radialGradient id="grad-Mar30-2"><stop offset="0%" stop-color="#f0f0f0"/><stop offset="60%" stop-color="#a0a0a0"/><stop offset="100%" stop-color="#444"/></radialGradient>
+        <radialGradient id="grad-Apr13"><stop offset="0%" stop-color="#d1f7ff"/><stop offset="100%" stop-color="#6fa8dc"/></radialGradient>
+        <radialGradient id="grad-Apr20"><stop offset="0%" stop-color="#cfe2f3"/><stop offset="100%" stop-color="#000080"/></radialGradient>
+        <linearGradient id="grad-Saturn-Ring" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="rgba(180,160,130,0)"/><stop offset="50%" stop-color="rgba(210,190,160,0.8)"/><stop offset="100%" stop-color="rgba(180,160,130,0)"/></linearGradient>
+    </defs>
+</svg>
+
+<div id="warp-container"></div>
+<div class="nebula-bg"></div>
+
+<div class="viewport-container" id="viewport">
+    <div id="screen-a" class="ui-layer">
+        <h1 class="title">深空導航系統</h1>
+        <button class="btn" id="start-btn">啟動核心</button>
+    </div>
+
+    <div id="screen-b" class="ui-layer hidden">
+        <div class="scanning-box"><p class="scanning-text">校準星圖座標中...</p></div>
+    </div>
+
+    <div id="screen-c" class="ui-layer hidden">
+        <div class="planet-selector-align">
+            <div class="planet-row-center" id="planet-selector"></div>
+        </div>
+    </div>
+
+    <div id="screen-d" class="ui-layer hidden">
+        <div id="focused-planet-area"></div>
+    </div>
+
+    <div id="main-display" class="glass-panel ui-layer hidden">
+        <div class="panel-header">
+            <span id="viewing-status">SYSTEM ACTIVE</span>
+            <button class="btn-sm" onclick="disconnect()">BACK TO CHART</button>
+        </div>
+        <iframe id="main-frame" src="about:blank"></iframe>
+    </div>
+
+    <div id="info-panel" class="info-sidebar hidden-panel">
+        <button class="close-info" onclick="toggleInfo()">×</button>
+        <div class="info-content">
+            <h3>技術心得與設計理念</h3>
+            <hr>
+            <p><strong>設計主題：</strong>將學期作品整合為星際航行軌跡，每顆星球代表一個技術里程碑。</p>
+            <p><strong>指令運用：</strong><br>
+            - <strong>Class:</strong> 管理星塵與資訊星團。<br>
+            - <strong>Vertex:</strong> 繪製動態導航準心。<br>
+            - <strong>Array:</strong> 儲存與動態渲染 9 顆星球作品資料。</p>
+        </div>
+    </div>
+
+    <div class="personal-signature">
+        <div class="sig-text">D E S I G N E D BY [林立靖] / [414730167]</div>
+        <svg class="sig-wave" width="220" height="20" viewBox="0 0 220 20">
+            <path id="energy-pulse" d="M0,10 Q55,0 110,10 T220,10" fill="none" stroke="rgba(0, 243, 255, 0.5)" stroke-width="0.5" />
+        </svg>
+    </div>
+</div>
+
+<script src="sketch.js"></script>
+</body>
+</html>
